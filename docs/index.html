@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claude Viral Cartoon Studio — AI 3D Cartoon Skills</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #131b31;
+      --surface-2: #1a2442;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #7c3aed;
+      --accent-2: #38bdf8;
+      --border: rgba(255,255,255,0.1);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Bengali", "Noto Sans Devanagari", "Noto Sans SC", "Noto Sans KR", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 16, 32, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 20px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .brand { font-weight: 800; font-size: 1.05rem; letter-spacing: -0.01em; color: #fff; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 8px; }
+    .lang-btn {
+      background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 999px;
+      padding: 6px 14px; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .lang-btn:hover { border-color: var(--accent-2); }
+    .lang-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 32px 20px 80px; }
+    .hero-img {
+      width: 100%; border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45); margin-bottom: 28px;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); line-height: 1.2; margin-bottom: 12px; text-align: center; }
+    .subtitle { text-align: center; color: var(--muted); font-size: 1.1rem; max-width: 760px; margin: 0 auto 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 24px 0 40px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px;
+      padding: 20px; transition: transform 0.2s ease;
+    }
+    .card img { width: 100%; border-radius: 10px; margin-bottom: 12px; display: block; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 6px; color: #fff; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .section-title { font-size: 1.55rem; margin: 40px 0 16px; border-left: 4px solid var(--accent-2); padding-left: 12px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; }
+    .btn-dl {
+      display: inline-block; margin-top: 14px; background: linear-gradient(135deg, var(--accent), #2563eb);
+      color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 10px; font-weight: 700; font-size: 0.92rem;
+    }
+    .step-list { display: flex; flex-direction: column; gap: 14px; }
+    .step {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px 20px;
+    }
+    .step-num {
+      display: inline-block; background: var(--surface-2); color: var(--accent-2);
+      font-weight: 800; font-size: 0.82rem; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .prompt-box {
+      background: #070b16; border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px 14px; margin-top: 10px; font-family: ui-monospace, SFMono-Regular, monospace;
+      font-size: 0.88rem; color: #e2e8f0; overflow-x: auto;
+    }
+    footer { text-align: center; color: var(--muted); margin-top: 56px; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🎬 Claude Viral Cartoon Studio</div>
+    <div class="lang-bar">
+      <button class="lang-btn active" onclick="setLang('en', this)">🇬🇧 English</button>
+      <button class="lang-btn" onclick="setLang('bn', this)">🇧🇩 বাংলা</button>
+      <button class="lang-btn" onclick="setLang('hi', this)">🇮🇳 हिन्दी</button>
+      <button class="lang-btn" onclick="setLang('zh', this)">🇨🇳 中文</button>
+      <button class="lang-btn" onclick="setLang('ko', this)">🇰🇷 한국어</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <img class="hero-img" src="assets/hero-banner.png" alt="Claude Viral Cartoon Studio" />
+    <h1 id="t-title"></h1>
+    <p class="subtitle" id="t-subtitle"></p>
+
+    <h2 class="section-title" id="t-gallery-title"></h2>
+    <div class="grid-3">
+      <div class="card"><img src="assets/preview-closeup.jpg" alt="Close-up" /><h3 id="t-g1"></h3><p id="t-g1d"></p></div>
+      <div class="card"><img src="assets/preview-duo.jpg" alt="Duo" /><h3 id="t-g2"></h3><p id="t-g2d"></p></div>
+      <div class="card"><img src="assets/preview-wide.jpg" alt="Wide" /><h3 id="t-g3"></h3><p id="t-g3d"></p></div>
+    </div>
+
+    <h2 class="section-title" id="t-skills-title"></h2>
+    <div class="skills-grid">
+      <div class="card">
+        <h3>🎬 Skill #1: cartoon-story-video</h3>
+        <p id="t-s1"></p>
+        <a class="btn-dl" href="skills/cartoon-story-video-skill.zip" download id="t-dl1"></a>
+      </div>
+      <div class="card">
+        <h3>👁️ Skill #2: watch</h3>
+        <p id="t-s2"></p>
+        <a class="btn-dl" href="skills/watch-skill.zip" download id="t-dl2"></a>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="t-tut-title"></h2>
+    <div class="step-list" id="t-steps"></div>
+
+    <footer id="t-footer"></footer>
+  </main>
+
+  <script>
+    const DATA = {
+      en: {
+        title: "Turn 1 Topic into a Viral 3D Cartoon Video with Claude",
+        subtitle: "Two ready-to-use Claude Skills + A-to-Z Mobile & Desktop Guide to create 1080p Three.js 3D cartoon stories with lip-sync, emotion voices, and viral thumbnails.",
+        gallery: "🎨 Real Output Quality (Three.js 1080p)",
+        g1: "Hero Close-Up", g1d: "Round pure-white face, half-closed eyes, dark indigo outline, soft 3D bokeh.",
+        g2: "Two-Character Dialogue", g2d: "Lip-sync to MP3 audio, expressive hand gestures, dynamic props.",
+        g3: "Classroom Wide Shot", g3d: "Full 3D room lighting, vivid colors, fast 1.5-second viral cuts.",
+        skills: "📦 The 2 Included Claude Skills (Do NOT Unzip!)",
+        s1: "Give 1 topic → chooses your language → writes 10–15 min script, character ElevenLabs voice lines with emotion tags, 3 test photos, ChatGPT thumbnail prompt, and 1080p lip-synced MP4.",
+        dl1: "⬇️ Download cartoon-story-video-skill.zip",
+        s2: "Upload 5 viral MP4 videos + transcript screenshots from ANY channel → extracts shot sheets, hex colors, cut rhythm & script formula → builds a brand-new reusable style skill.",
+        dl2: "⬇️ Download watch-skill.zip",
+        tut: "🚀 Step-by-Step Tutorial",
+        steps: [
+          ["Step 1: Enable Claude Settings", "Go to Settings → Capabilities → turn ON 'Create and edit files' and 'Use the internet while making files'. Then open a New Chat."],
+          ["Step 2: Upload Both Skill ZIPs", "Upload cartoon-story-video-skill.zip (without unzipping) and send: 'Add this skill to my account.' Tap Save Skill. Repeat for watch-skill.zip."],
+          ["Step 3: Send Just 1 Topic", "In a New Chat, select the cartoon-story-video skill and send: 'Topic: What if you shrank a little every time you told a lie?' Pick your language when asked."],
+          ["Step 4: Generate Voices in ElevenLabs", "Paste each character's .txt lines into ElevenLabs using model Eleven v3 or v4 (so emotion tags like [whispers] and [laughs] are acted out). Name each MP3 after the character."],
+          ["Step 5: Render Final 1080p MP4 & Thumbnail", "Upload the MP3 files back to Claude to render the lip-synced 1080p MP4. Meanwhile, upload Claude's reference images + Prompt 1 into ChatGPT for a 30-second viral thumbnail!"]
+        ],
+        footer: "Claude Viral Cartoon Studio • Open-Source MIT License • Star ⭐ on GitHub"
+      },
+      bn: {
+        title: "মাত্র ১টি টপিক থেকে Claude দিয়ে ভাইরাল 3D কার্টুন ভিডিও বানান",
+        subtitle: "২টি রেডিমেড Claude স্কিল + মোবাইল ও পিসির জন্য A-to-Z গাইড — 1080p Three.js 3D কার্টুন স্টোরি, লিপ-সিঙ্ক, ইমোশন ভয়েস এবং ভাইরাল থাম্বনেইলসহ।",
+        gallery: "🎨 আসল ভিডিও কোয়ালিটি প্রিভিউ (Three.js 1080p)",
+        g1: "হিরো ক্লোজ-আপ", g1d: "গোল সাদা মুখ, অর্ধ-খোলা চোখ, ডার্ক ইন্ডিগো আউটলাইন, সফট 3D ব্যাকগ্রাউন্ড।",
+        g2: "দুই ক্যারেক্টারের ডায়ালগ", g2d: "MP3 অডিও অনুযায়ী লিপ-সিঙ্ক, হাতের মুভমেন্ট ও জীবন্ত এক্সপ্রেশন।",
+        g3: "ক্লাসরুম ওয়াইড শট", g3d: "সম্পূর্ণ 3D রুম লাইটিং, উজ্জ্বল কালার ও প্রতি ১.৫ সেকেন্ডে ফাস্ট কাট।",
+        skills: "📦 ২টি রেডিমেড Claude স্কিল (আনজিপ করবেন না!)",
+        s1: "শুধু ১টি টপিক দিন → ভাষা বাছুন → ১০–১৫ মিনিটের স্ক্রিপ্ট, ইমোশন ট্যাগসহ ElevenLabs ভয়েস লাইন, ৩টি টেস্ট ফটো, ChatGPT থাম্বনেইল প্রম্পট ও 1080p লিপ-সিঙ্ক MP4 তৈরি হবে।",
+        dl1: "⬇️ cartoon-story-video-skill.zip ডাউনলোড",
+        s2: "যেকোনো ভাইরাল চ্যানেলের ৫টি MP4 ভিডিও + ট্রান্সক্রিপ্ট স্ক্রিনশট দিন → শট, কালার, কাট স্পিড ও স্ক্রিপ্ট ফর্মুলা বিশ্লেষণ করে নতুন স্টাইল স্কিল বানিয়ে দেবে।",
+        dl2: "⬇️ watch-skill.zip ডাউনলোড",
+        tut: "🚀 A-to-Z স্টেপ-বাই-স্টেপ টিউটোরিয়াল",
+        steps: [
+          ["ধাপ ১: Claude সেটিংস অন করুন", "Settings → Capabilities-এ গিয়ে 'Create and edit files' এবং 'Use the internet while making files' অন করুন। এরপর নতুন চ্যাট খুলুন।"],
+          ["ধাপ ২: দুটি স্কিল ZIP আপলোড করুন", "cartoon-story-video-skill.zip আনজিপ না করেই আপলোড করে লিখুন: 'Add this skill to my account.' এরপর Save Skill চাপুন। watch-skill.zip-এর ক্ষেত্রেও একই কাজ করুন।"],
+          ["ধাপ ৩: মাত্র ১টি টপিক দিন", "নতুন চ্যাটে cartoon-story-video স্কিল সিলেক্ট করে লিখুন: 'Topic: যদি প্রতিবার মিথ্যা বললে তুমি একটু করে ছোট হয়ে যেতে?' ভাষা জানতে চাইলে বাংলা দিন।"],
+          ["ধাপ ৪: ElevenLabs-এ ইমোশন ভয়েস বানান", "প্রতিটি ক্যারেক্টারের .txt লাইন ElevenLabs-এ পেস্ট করুন এবং Eleven v3 বা v4 মডেল সিলেক্ট করুন। প্রতিটি MP3 ফাইলের নাম ক্যারেক্টারের নামে সেভ করুন।"],
+          ["ধাপ ৫: ফাইনাল 1080p MP4 ও থাম্বনেইল", "MP3 ফাইলগুলো Claude-এ আপলোড করে ভিডিও রেন্ডার করতে বলুন। এর ফাঁকে Claude-এর দেওয়া রেফারেন্স ছবি ও Prompt 1 দিয়ে ChatGPT-তে ৩০ সেকেন্ডে থাম্বনেইল বানিয়ে নিন!"]
+        ],
+        footer: "Claude Viral Cartoon Studio • MIT লাইসেন্স • গিটহাবে ⭐ Star দিন"
+      },
+      hi: {
+        title: "सिर्फ़ 1 टॉपिक से Claude पर वायरल 3D कार्टून वीडियो बनाएं",
+        subtitle: "2 रेडीमेड Claude स्किल्स + मोबाइल और पीसी के लिए A-to-Z ट्यूटोरियल — 1080p Three.js 3D कार्टून, लिप-सिंक, इमोशन वॉइस और थंबनेल।",
+        gallery: "🎨 असली आउटपुट क्वालिटी (Three.js 1080p)",
+        g1: "हीरो क्लोज़-अप", g1d: "गोल सफेद चेहरा, आधी बंद आंखें, डार्क इंडिगो आउटलाइन, सॉफ्ट 3D बैकग्राउंड।",
+        g2: "दो कैरेक्टर डायलॉग", g2d: "MP3 ऑडियो के साथ लिप-सिंक, हैंड मूवमेंट और क्लियर एक्सप्रेशन।",
+        g3: "क्लासरूम वाइड शॉट", g3d: "पूरा 3D रूम लाइटिंग, ब्राइट कलर्स और हर 1.5 सेकंड में फास्ट कट्स।",
+        skills: "📦 शामिल 2 Claude स्किल्स (Unzip न करें!)",
+        s1: "सिर्फ़ 1 टॉपिक दें → भाषा चुनें → 10–15 मिनट स्क्रिप्ट, इमोशन टैग वाली ElevenLabs वॉइस लाइन्स, 3 टेस्ट फोटो, ChatGPT थंबनेल प्रॉम्प्ट और 1080p लिप-सिंक MP4 पाएं।",
+        dl1: "⬇️ cartoon-story-video-skill.zip डाउनलोड",
+        s2: "किसी भी वायरल चैनल की 5 MP4 वीडियो + ट्रांसक्रिप्ट स्क्रीनशॉट दें → शॉट्स, कलर्स, कट्स और स्क्रिप्ट फॉर्मूला सीखकर नई स्टाइल स्किल बना देगा।",
+        dl2: "⬇️ watch-skill.zip डाउनलोड",
+        tut: "🚀 स्टेप-बाय-स्टेप ट्यूटोरियल",
+        steps: [
+          ["स्टेप 1: Claude सेटिंग्स ऑन करें", "Settings → Capabilities में जाकर 'Create and edit files' और 'Use the internet while making files' ऑन करें। फिर नई चैट खोलें।"],
+          ["स्टेप 2: दोनों स्किल ZIP अपलोड करें", "cartoon-story-video-skill.zip बिना खोले अपलोड करें और लिखें: 'Add this skill to my account.' फिर Save Skill दबाएं। watch-skill.zip के लिए भी यही करें।"],
+          ["स्टेप 3: सिर्फ़ 1 टॉपिक दें", "नई चैट में cartoon-story-video स्किल चुनें और लिखें: 'Topic: अगर हर झूठ बोलने पर तुम थोड़े छोटे हो जाओ'। भाषा पूछने पर हिन्दी चुनें।"],
+          ["स्टेप 4: ElevenLabs में वॉइस बनाएं", "हर कैरेक्टर की .txt लाइन्स ElevenLabs (मॉडल Eleven v3 या v4) में पेस्ट करें। MP3 फाइल का नाम कैरेक्टर के नाम पर रखें।"],
+          ["स्टेप 5: 1080p MP4 रेंडर और थंबनेल", "MP3 फाइल्स वापस Claude में अपलोड करके वीडियो बनवाएं। साथ ही ChatGPT में रेफरेंस फोटो + Prompt 1 डालकर 30 सेकंड में थंबनेल तैयार करें!"]
+        ],
+        footer: "Claude Viral Cartoon Studio • MIT लाइसेंस • GitHub पर ⭐ Star दें"
+      },
+      zh: {
+        title: "只需 1 个主题，用 Claude 一键制作爆款 3D 卡通视频",
+        subtitle: "内置 2 个即用型 Claude 技能包 + 手机/电脑全流程指南：1080p Three.js 3D 卡通、口型同步、情感配音与爆款封面。",
+        gallery: "🎨 真实渲染画质预览（Three.js 1080p）",
+        g1: "主角特写", g1d: "纯白圆脸、半睁眼、深靛蓝描边与柔和 3D 景深。",
+        g2: "双人对话", g2d: "音频口型同步、自然手势与生动表情。",
+        g3: "教室全景", g3d: "完整 3D 房间光影、明快配色与 1.5 秒快节奏切镜。",
+        skills: "📦 内置 2 个 Claude 技能包（请勿解压！）",
+        s1: "输入 1 个主题 → 选择语言 → 自动生成 10–15 分钟剧本、带情绪标签的 ElevenLabs 配音稿、3 张测试图、ChatGPT 封面提示词及 1080p 口型同步 MP4。",
+        dl1: "⬇️ 下载 cartoon-story-video-skill.zip",
+        s2: "上传任意爆款频道的 5 个 MP4 视频和字幕截图 → 提取镜头、色值、节奏与剧本结构 → 自动生成专属风格技能包。",
+        dl2: "⬇️ 下载 watch-skill.zip",
+        tut: "🚀 从零开始完整教程",
+        steps: [
+          ["第 1 步：开启 Claude 设置", "进入 Settings → Capabilities，开启 'Create and edit files' 和 'Use the internet while making files'，然后新建对话。"],
+          ["第 2 步：上传两个技能 ZIP 包", "直接上传 cartoon-story-video-skill.zip（不要解压）并发送：'Add this skill to my account.' 点击 Save Skill。对 watch-skill.zip 重复此步骤。"],
+          ["第 3 步：发送 1 个主题", "在新对话中选择 cartoon-story-video 技能并发送：'Topic: 如果你每说一次谎就会变矮一点？' 随后选择中文。"],
+          ["第 4 步：使用 ElevenLabs 生成配音", "将各角色 .txt 台词粘贴到 ElevenLabs（务必选择 Eleven v3 或 v4 模型），下载 MP3 并以角色名命名。"],
+          ["第 5 步：渲染 1080p 视频与封面", "将 MP3 上传回 Claude 渲染口型同步 MP4；同时将参考图和 Prompt 1 粘贴到 ChatGPT，30 秒生成封面！"]
+        ],
+        footer: "Claude Viral Cartoon Studio • MIT 开源协议 • 欢迎在 GitHub 点亮 ⭐ Star"
+      },
+      ko: {
+        title: "주제 한 줄로 Claude에서 바이럴 3D 카툰 영상 제작",
+        subtitle: "바로 쓰는 Claude 스킬 2종 + 모바일·PC A-to-Z 가이드 — 1080p Three.js 3D 카툰, 립싱크, 감정 보이스, 썸네일까지.",
+        gallery: "🎨 실제 렌더링 화질 미리보기 (Three.js 1080p)",
+        g1: "주인공 클로즈업", g1d: "둥근 흰 얼굴, 반쯤 감긴 눈, 진한 인디고 외곽선, 부드러운 3D 배경.",
+        g2: "2인 대화 장면", g2d: "MP3 음성 립싱크, 자연스러운 손동작과 생동감 있는 표정.",
+        g3: "교실 와이드 샷", g3d: "풀 3D 배경 조명, 선명한 색감, 1.5초 간격 빠른 컷 편집.",
+        skills: "📦 포함된 Claude 스킬 2종 (압축 해제 금지!)",
+        s1: "주제 1개 입력 → 언어 선택 → 10~15분 대본, 감정 태그 포함 ElevenLabs 대사, 테스트 사진 3장, ChatGPT 썸네일 프롬프트, 1080p 립싱크 MP4 자동 생성.",
+        dl1: "⬇️ cartoon-story-video-skill.zip 다운로드",
+        s2: "원하는 채널의 인기 MP4 5개와 스크립트 캡처 업로드 → 컷·색상·대본 공식을 분석해 나만의 스타일 스킬 자동 생성.",
+        dl2: "⬇️ watch-skill.zip 다운로드",
+        tut: "🚀 단계별 A-to-Z 튜토리얼",
+        steps: [
+          ["1단계: Claude 필수 설정 켜기", "Settings → Capabilities에서 'Create and edit files'와 'Use the internet while making files'를 켠 뒤 새 채팅을 여세요."],
+          ["2단계: 스킬 ZIP 2종 업로드", "cartoon-story-video-skill.zip을 압축 풀지 않고 업로드한 뒤 'Add this skill to my account.'를 보내고 Save Skill을 누르세요. watch-skill.zip도 동일하게 추가합니다."],
+          ["3단계: 주제 1줄 입력", "새 채팅에서 cartoon-story-video 스킬을 선택하고 'Topic: 거짓말할 때마다 키가 조금씩 작아진다면?'을 전송한 뒤 한국어를 선택하세요."],
+          ["4단계: ElevenLabs 감정 보이스 생성", "각 캐릭터의 .txt 대사를 ElevenLabs(모델 Eleven v3 또는 v4)에 붙여넣고, MP3 파일 이름을 캐릭터 이름과 똑같이 저장하세요."],
+          ["5단계: 1080p MP4 렌더링 & 썸네일", "MP3 파일을 Claude에 업로드해 립싱크 MP4를 렌더링하고, 동시에 ChatGPT에 레퍼런스 이미지와 Prompt 1을 넣어 30초 만에 썸네일을 완성하세요!"]
+        ],
+        footer: "Claude Viral Cartoon Studio • MIT 라이선스 • GitHub에서 ⭐ Star를 눌러주세요"
+      }
+    };
+
+    function setLang(code, btn) {
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      const d = DATA[code];
+      document.getElementById('t-title').textContent = d.title;
+      document.getElementById('t-subtitle').textContent = d.subtitle;
+      document.getElementById('t-gallery-title').textContent = d.gallery;
+      document.getElementById('t-g1').textContent = d.g1;
+      document.getElementById('t-g1d').textContent = d.g1d;
+      document.getElementById('t-g2').textContent = d.g2;
+      document.getElementById('t-g2d').textContent = d.g2d;
+      document.getElementById('t-g3').textContent = d.g3;
+      document.getElementById('t-g3d').textContent = d.g3d;
+      document.getElementById('t-skills-title').textContent = d.skills;
+      document.getElementById('t-s1').textContent = d.s1;
+      document.getElementById('t-dl1').textContent = d.dl1;
+      document.getElementById('t-s2').textContent = d.s2;
+      document.getElementById('t-dl2').textContent = d.dl2;
+      document.getElementById('t-tut-title').textContent = d.tut;
+      document.getElementById('t-footer').textContent = d.footer;
+      const stepsEl = document.getElementById('t-steps');
+      stepsEl.innerHTML = d.steps.map((s, i) => `
+        <div class="step">
+          <div class="step-num">${s[0]}</div>
+          <p>${s[1]}</p>
+        </div>
+      `).join('');
+    }
+    setLang('en', document.querySelector('.lang-btn'));
+  </script>
+</body>
+</html>
